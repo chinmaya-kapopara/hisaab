@@ -1,0 +1,208 @@
+{
+  "outdir": "letterboxd_import",
+  "files": [
+    {
+      "file": "user-settings.json",
+      "status": "ignored (unknown format)"
+    },
+    {
+      "file": "user-profile.json",
+      "status": "ignored (unknown format)"
+    },
+    {
+      "file": "user-last-activities.json",
+      "status": "ignored (unknown format)"
+    },
+    {
+      "file": "hidden-calendar.json",
+      "status": "ignored (unknown format)"
+    },
+    {
+      "file": "hidden-progress-watched.json",
+      "status": "ignored (unknown format)"
+    },
+    {
+      "file": "hidden-progress-watched-reset.json",
+      "status": "ignored (unknown format)"
+    },
+    {
+      "file": "hidden-progress-collected.json",
+      "status": "ignored (unknown format)"
+    },
+    {
+      "file": "hidden-recommendations.json",
+      "status": "ignored (unknown format)"
+    },
+    {
+      "file": "network-followers-requests.json",
+      "status": "ignored (unknown format)"
+    },
+    {
+      "file": "network-followers.json",
+      "status": "ignored (unknown format)"
+    },
+    {
+      "file": "network-following.json",
+      "status": "ignored (unknown format)"
+    },
+    {
+      "file": "network-friends.json",
+      "status": "ignored (unknown format)"
+    },
+    {
+      "file": "likes-comments.json",
+      "status": "ignored (unknown format)"
+    },
+    {
+      "file": "likes-lists.json",
+      "status": "ignored (unknown format)"
+    },
+    {
+      "file": "comments-movies.json",
+      "status": "ignored (unknown format)"
+    },
+    {
+      "file": "comments-shows.json",
+      "status": "ignored (unknown format)"
+    },
+    {
+      "file": "comments-seasons.json",
+      "status": "ignored (unknown format)"
+    },
+    {
+      "file": "comments-episodes.json",
+      "status": "ignored (unknown format)"
+    },
+    {
+      "file": "comments-lists.json",
+      "status": "ignored (unknown format)"
+    },
+    {
+      "file": "notes-movies.json",
+      "status": "ignored (unknown format)"
+    },
+    {
+      "file": "notes-shows.json",
+      "status": "ignored (unknown format)"
+    },
+    {
+      "file": "notes-seasons.json",
+      "status": "ignored (unknown format)"
+    },
+    {
+      "file": "notes-episodes.json",
+      "status": "ignored (unknown format)"
+    },
+    {
+      "file": "notes-people.json",
+      "status": "ignored (unknown format)"
+    },
+    {
+      "file": "notes-activities.json",
+      "status": "ignored (unknown format)"
+    },
+    {
+      "file": "notes-collection_items.json",
+      "status": "ignored (unknown format)"
+    },
+    {
+      "file": "notes-ratings.json",
+      "status": "ignored (unknown format)"
+    },
+    {
+      "file": "ratings-movies.json",
+      "status": "ratings: 3 rows, 0 skipped"
+    },
+    {
+      "file": "ratings-shows.json",
+      "status": "ratings: 0 rows, 0 skipped"
+    },
+    {
+      "file": "ratings-seasons.json",
+      "status": "ratings: 0 rows, 0 skipped"
+    },
+    {
+      "file": "ratings-episodes.json",
+      "status": "ratings: 0 rows, 0 skipped"
+    },
+    {
+      "file": "watched-movies-1.json",
+      "status": "watched: 250 rows, 0 skipped"
+    },
+    {
+      "file": "watched-movies-2.json",
+      "status": "watched: 250 rows, 0 skipped"
+    },
+    {
+      "file": "watched-movies-3.json",
+      "status": "watched: 143 rows, 0 skipped"
+    },
+    {
+      "file": "watched-shows.json",
+      "status": "watched: 0 rows, 22 skipped"
+    },
+    {
+      "file": "watched-history-1.json",
+      "status": "history: 121 rows, 129 skipped"
+    },
+    {
+      "file": "watched-history-2.json",
+      "status": "history: 250 rows, 0 skipped"
+    },
+    {
+      "file": "watched-history-3.json",
+      "status": "history: 215 rows, 35 skipped"
+    },
+    {
+      "file": "watched-history-4.json",
+      "status": "history: 32 rows, 218 skipped"
+    },
+    {
+      "file": "watched-history-5.json",
+      "status": "history: 25 rows, 114 skipped"
+    },
+    {
+      "file": "watched-playback.json",
+      "status": "ignored (unknown format)"
+    },
+    {
+      "file": "collection-movies.json",
+      "status": "list:Collection: 1 rows, 0 skipped"
+    },
+    {
+      "file": "collection-shows.json",
+      "status": "list:Collection: 0 rows, 0 skipped"
+    },
+    {
+      "file": "collection-episodes.json",
+      "status": "list:Collection: 0 rows, 0 skipped"
+    },
+    {
+      "file": "lists-watchlist.json",
+      "status": "watchlist: 0 rows, 0 skipped"
+    },
+    {
+      "file": "lists-favorites.json",
+      "status": "list:Favorites: 65 rows, 0 skipped"
+    },
+    {
+      "file": "lists-collaborations.json",
+      "status": "lists collection: 0 items"
+    },
+    {
+      "file": "lists-lists.json",
+      "status": "lists collection: 0 items"
+    },
+    {
+      "file": "_errors.json",
+      "status": "ignored (unknown format)"
+    }
+  ],
+  "outputs": {
+    "diary": 643,
+    "ratings": 3,
+    "watchlist": 0,
+    "lists": 66,
+    "unmatched": 518
+  }
+}

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1400">
+  <title>LedgerNest Desktop Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body { font-family: 'Inter', -apple-system, system-ui, sans-serif; background: #05070E; color: #F1F5F9; display: flex; justify-content: center; }
+    .app { width: 1400px; min-height: 100vh; display: flex; flex-direction: column; background: #05070E; overflow: hidden; }
+    :root {
+      --fm: 'JetBrains Mono', monospace;
+      --bg-app: #05070E; --bg0: #0A0F1E; --bg1: #111827; --bg2: #182038; --bg3: #1E293B;
+      --bg-hover: rgba(99,102,241,0.06);
+      --b1: rgba(255,255,255,0.06); --b2: rgba(255,255,255,0.10); --ba: rgba(99,102,241,0.40);
+      --t1: #F1F5F9; --t2: #94A3B8; --t3: #64748B; --tm: #475569;
+      --ai: #818CF8; --cr: #34D399; --crb: rgba(52,211,153,0.07); --crb2: rgba(52,211,153,0.18);
+      --db: #FB7185; --dbb: rgba(251,113,133,0.07); --dbb2: rgba(251,113,133,0.18);
+      --sw: #FBBF24; --swb: rgba(251,191,36,0.06); --swb2: rgba(251,191,36,0.16);
+      --grad: linear-gradient(135deg, #4F46E5, #7C3AED, #2563EB);
+      --rmd: 12px; --rxl: 20px; --r2xl: 24px;
+    }
+    .mono { font-family: var(--fm); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+
+    /* ═══ HEADER ═══ */
+    .hdr { height: 60px; display: flex; align-items: center; padding: 0 32px; background: rgba(10,15,30,0.72); backdrop-filter: blur(24px); border-bottom: 1px solid var(--b1); gap: 20px; flex-shrink: 0; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .bicon { width: 36px; height: 36px; border-radius: 12px; background: linear-gradient(135deg, #6366F1, #7C3AED); display: flex; align-items: center; justify-content: center; color: white; font-size: 16px; box-shadow: 0 2px 12px rgba(99,102,241,0.25); position: relative; }
+    .bdot { position: absolute; bottom: -1px; right: -1px; width: 10px; height: 10px; background: #34D399; border-radius: 50%; border: 1.5px solid #0A0F1E; }
+    .btxt h1 { font-size: 15px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
+    .btxt h1 span { color: var(--ai); }
+    .btxt p { font-size: 10px; color: var(--tm); letter-spacing: 0.04em; margin-top: 2px; }
+    .hmid { margin-left: auto; display: flex; align-items: center; background: var(--bg1); border: 1px solid var(--b1); border-radius: 12px; padding: 7px 14px; gap: 8px; font-size: 12px; font-weight: 600; color: white; }
+    .hright { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+    .sep { width: 1px; height: 20px; background: var(--b1); margin: 0 6px; }
+
+    /* BUTTONS */
+    .bp { display: inline-flex; align-items: center; gap: 6px; padding: 7px 16px; font-size: 12px; font-weight: 600; border-radius: var(--rmd); background: var(--grad); color: white; border: none; box-shadow: 0 2px 12px rgba(99,102,241,0.30), inset 0 1px 0 rgba(255,255,255,0.10); cursor: pointer; }
+    .bs { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: var(--rmd); background: var(--bg2); color: var(--t2); border: 1px solid var(--b2); cursor: pointer; }
+    .api-tag { display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(251,191,36,0.20); background: rgba(251,191,36,0.08); color: #FBBF24; }
+    .sync-b { display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; font-size: 12px; font-weight: 500; color: var(--t2); cursor: pointer; border-radius: 8px; }
+    .sync-b:hover { background: var(--bg-hover); color: var(--t1); }
+    .av { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #6366F1, #7C3AED); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 11px; }
+    .uinfo { display: flex; flex-direction: column; }
+    .uinfo strong { font-size: 11px; font-weight: 600; }
+    .uinfo small { font-size: 10px; color: var(--tm); margin-top: 1px; }
+
+    /* ═══ LAYOUT ═══ */
+    .body { display: flex; flex: 1; }
+
+    /* ═══ SIDEBAR ═══ */
+    .side { width: 240px; min-width: 240px; display: flex; flex-direction: column; border-right: 1px solid var(--b1); background: var(--bg0); }
+    .nav { display: flex; flex-direction: column; gap: 2px; padding: 16px 12px 12px; }
+    .nlbl { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--t3); padding: 0 12px; margin-bottom: 8px; }
+    .ni { display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; border-radius: 12px; font-size: 13px; font-weight: 500; color: var(--t2); cursor: pointer; position: relative; }
+    .ni:hover { background: rgba(255,255,255,0.03); color: var(--t1); }
+    .ni.a { color: white; font-weight: 600; background: rgba(99,102,241,0.08); }
+    .ni.a::before { content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%); height: 20px; width: 3px; border-radius: 0 3px 3px 0; background: linear-gradient(180deg, #818CF8, #A78BFA); }
+    .ni .ic { width: 15px; text-align: center; opacity: 0.5; font-size: 14px; }
+    .ni.a .ic { color: var(--ai); opacity: 1; }
+    .nb { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 6px; min-width: 22px; text-align: center; }
+    .nb.a { background: var(--ai); color: white; }
+    .nb.i { background: var(--bg2); color: var(--t3); }
+    .sfoot { margin-top: auto; padding: 12px; padding-bottom: 20px; }
+    .scard { padding: 16px; border-radius: 16px; border: 1px solid var(--b1); background: linear-gradient(180deg, var(--bg2), var(--bg1)); position: relative; overflow: hidden; }
+    .scard::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(99,102,241,0.05), rgba(124,58,237,0.05)); pointer-events: none; }
+
+    /* ═══ MAIN ═══ */
+    .main { flex: 1; padding: 28px 32px; overflow-y: auto; display: flex; flex-direction: column; gap: 24px; }
+
+    /* ═══ HERO ═══ */
+    .hero { border-radius: var(--r2xl); border: 1px solid var(--b1); overflow: hidden; position: relative; }
+    .hero-bg { position: absolute; inset: 0; overflow: hidden; }
+    .hero-bg .o1 { position: absolute; top: -80px; left: -80px; width: 260px; height: 260px; background: rgba(99,102,241,0.07); border-radius: 50%; filter: blur(60px); }
+    .hero-bg .o2 { position: absolute; bottom: -80px; right: -80px; width: 260px; height: 260px; background: rgba(124,58,237,0.05); border-radius: 50%; filter: blur(60px); }
+    .hero-in { position: relative; background: linear-gradient(135deg, var(--bg1), var(--bg0), var(--bg1)); padding: 40px; display: flex; align-items: center; justify-content: space-between; }
+    .hero-bar { width: 32px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, #818CF8, #A78BFA); margin-bottom: 14px; }
+    .hero h2 { font-size: 28px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.15; text-wrap: balance; }
+    .hero p { font-size: 13px; color: var(--t2); line-height: 1.65; max-width: 460px; margin-top: 10px; }
+    .hero-btns { display: flex; gap: 10px; z-index: 1; flex-shrink: 0; }
+
+    /* ═══ METRICS ═══ */
+    .mets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .mc { position: relative; padding: 24px; border-radius: var(--rxl); background: linear-gradient(135deg, var(--bg1), var(--bg0)); border: 1px solid var(--b1); overflow: hidden; transition: all 0.3s; }
+    .mc:hover { border-color: var(--ba); transform: translateY(-2px); box-shadow: 0 0 40px rgba(99,102,241,0.12); }
+    .mgl { position: absolute; width: 140px; height: 140px; border-radius: 50%; filter: blur(60px); opacity: 0.12; pointer-events: none; right: -16px; bottom: -16px; }
+    .mh { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .ml { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--t3); }
+    .mic { width: 40px; height: 40px; border-radius: var(--rmd); display: flex; align-items: center; justify-content: center; font-size: 18px; }
+    .mv { font-size: 24px; font-weight: 700; letter-spacing: -0.03em; font-family: var(--fm); font-variant-numeric: tabular-nums; }
+    .ms { font-size: 11px; color: var(--tm); margin-top: 6px; }
+
+    /* ═══ BOTTOM ═══ */
+    .btm { display: grid; grid-template-columns: 3fr 2fr; gap: 20px; }
+    .gc { background: linear-gradient(135deg, rgba(17,24,39,0.80), rgba(30,41,59,0.60)); backdrop-filter: blur(20px); border: 1px solid var(--b1); border-radius: var(--r2xl); box-shadow: 0 4px 16px rgba(0,0,0,0.30); overflow: hidden; }
+    .sh { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px 12px; }
+    .st { font-size: 16px; font-weight: 600; letter-spacing: -0.02em; }
+    .ss { font-size: 11px; color: var(--tm); margin-top: 2px; }
+    .va { font-size: 11px; color: var(--ai); font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 4px; }
+
+    /* TXN LIST */
+    .tl { padding: 0 10px 10px; }
+    .ti { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 14px; border-radius: 12px; transition: background 0.2s; }
+    .ti:hover { background: var(--bg-hover); }
+    .txi { width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; border: 1px solid; }
+    .txi.c { background: var(--crb); color: var(--cr); border-color: var(--crb2); }
+    .txi.d { background: var(--dbb); color: var(--db); border-color: var(--dbb2); }
+    .txd { font-size: 12.5px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
+    .txm { font-size: 10.5px; color: var(--tm); margin-top: 2px; }
+    .txm .bk { color: var(--ai); font-weight: 500; }
+    .txa { font-size: 13px; font-weight: 700; font-family: var(--fm); text-align: right; }
+    .txb { font-size: 10px; color: var(--tm); font-family: var(--fm); margin-top: 2px; text-align: right; }
+
+    /* ACCT LIST */
+    .al { padding: 4px 14px 14px; }
+    .ai { display: flex; align-items: center; justify-content: space-between; padding: 16px; border-radius: 12px; background: rgba(10,15,30,0.60); border: 1px solid var(--b1); transition: all 0.2s; }
+    .ai + .ai { margin-top: 10px; }
+    .ai:hover { border-color: rgba(99,102,241,0.18); }
+    .alogo { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: white; box-shadow: 0 2px 8px rgba(0,0,0,0.3); flex-shrink: 0; }
+    .aname { font-size: 13px; font-weight: 600; letter-spacing: -0.01em; }
+    .amask { font-size: 10.5px; color: var(--tm); font-family: var(--fm); margin-top: 2px; }
+    .abal { font-size: 14px; font-weight: 700; font-family: var(--fm); text-align: right; }
+    .aswp { display: inline-flex; align-items: center; gap: 3px; font-size: 9px; font-weight: 600; padding: 3px 7px; border-radius: 999px; background: var(--swb); color: var(--sw); border: 1px solid var(--swb2); margin-top: 4px; }
+    .abdg { display: inline-flex; font-size: 9px; font-weight: 600; padding: 3px 7px; border-radius: 999px; background: var(--dbb); color: var(--db); border: 1px solid var(--dbb2); margin-top: 4px; }
+
+    /* BADGES */
+    .badge { display: inline-flex; align-items: center; gap: 3px; padding: 3px 8px; font-size: 10px; font-weight: 600; border-radius: 999px; }
+    .badge-n { background: rgba(100,116,139,0.10); color: var(--t2); border: 1px solid rgba(100,116,139,0.16); }
+
+    /* SYNC DOT */
+    .sdot { position: relative; width: 8px; height: 8px; display: inline-block; }
+    .sdot .sp { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: #34D399; opacity: 0.5; animation: sping 2s infinite; }
+    .sdot .ss { position: relative; width: 8px; height: 8px; border-radius: 50%; background: #34D399; }
+    @keyframes sping { 0%,100% { opacity: 0.5; transform: scale(1); } 50% { opacity: 0; transform: scale(2.5); } }
+  </style>
+</head>
+<body>
+<div class="app">
+  <!-- ═══ HEADER ═══ -->
+  <header class="hdr">
+    <div class="brand">
+      <div class="bicon">🏦<div class="bdot"></div></div>
+      <div class="btxt"><h1>Ledger<span>Nest</span></h1><p>Financial Ledger</p></div>
+    </div>
+    <div class="hmid">👥 Kapopara Family Ledger ▾</div>
+    <div class="hright">
+      <div class="api-tag">⚡ gemini-1.5-flash</div>
+      <div class="sep"></div>
+      <span class="sync-b">↻ Sync</span>
+      <button class="bp">＋ Parse Statement</button>
+      <div class="sep"></div>
+      <div style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:4px 8px;border-radius:12px">
+        <div class="av">C</div>
+        <div class="uinfo"><strong>Chinmaya Kapopara</strong><small>chinmaya.kapopara@gmail.com</small></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="body">
+    <!-- ═══ SIDEBAR ═══ -->
+    <aside class="side">
+      <nav class="nav">
+        <div class="nlbl">Navigation</div>
+        <div class="ni a"><span class="ic">⊞</span> Overview</div>
+        <div class="ni"><span class="ic">☰</span> Transactions <span class="nb i">8</span></div>
+        <div class="ni"><span class="ic">🏛</span> Accounts <span class="nb i">3</span></div>
+        <div class="ni"><span class="ic">✉</span> Email Sync <span class="nb i">2</span></div>
+        <div class="ni"><span class="ic">👥</span> Family <span class="nb i">3</span></div>
+        <div class="ni"><span class="ic">◷</span> Activity</div>
+      </nav>
+      <div class="sfoot">
+        <div class="scard">
+          <div class="sdot"><div class="sp"></div><div class="ss"></div></div>
+          <div style="font-size:11px;font-weight:700;color:#34D399;margin-top:4px">Daily Sync Active</div>
+          <p style="font-size:10.5px;color:var(--tm);margin-top:6px;line-height:1.5">Background worker scans inboxes for new bank statements nightly.</p>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px solid var(--b1)">
+            <span style="font-size:10px;color:var(--tm)">✨ Engine</span>
+            <span style="font-size:10px;font-weight:700;color:var(--ai);font-family:var(--fm)">OpenRouter AI</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ═══ MAIN ═══ -->
+    <main class="main">
+      <!-- HERO -->
+      <div class="hero">
+        <div class="hero-bg"><div class="o1"></div><div class="o2"></div></div>
+        <div class="hero-in">
+          <div>
+            <div class="hero-bar"></div>
+            <h2>Welcome back, Chinmaya</h2>
+            <p>Upload a password-protected PDF — AI extracts all transactions, narrations, auto-sweep movements, and balances directly into your interactive ledger.</p>
+          </div>
+          <div class="hero-btns">
+            <button class="bp">📄 Upload PDF Statement</button>
+            <button class="bs">+ Add Account</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- METRICS -->
+      <div class="mets">
+        <div class="mc"><div class="mgl" style="background:#6366F1"></div><div class="mh"><span class="ml">Net Worth</span><div class="mic" style="background:rgba(99,102,241,0.12);color:#818CF8">💰</div></div><div class="mv">₹ 7,52,060.50</div><div class="ms">Operating + Sweep</div></div>
+        <div class="mc"><div class="mgl" style="background:#38BDF8"></div><div class="mh"><span class="ml">Bank Balance</span><div class="mic" style="background:rgba(56,189,248,0.10);color:#38BDF8">🏛</div></div><div class="mv">₹ 2,76,860.50</div><div class="ms">2 accounts</div></div>
+        <div class="mc"><div class="mgl" style="background:#FBBF24"></div><div class="mh"><span class="ml">Auto-Sweep FD</span><div class="mic" style="background:rgba(251,191,36,0.10);color:#FBBF24">🛡</div></div><div class="mv" style="color:#FCD34D">₹ 5,00,000.00</div><div class="ms">Sweep deposits</div></div>
+        <div class="mc"><div class="mgl" style="background:#FB7185"></div><div class="mh"><span class="ml">Credit Due</span><div class="mic" style="background:rgba(251,113,133,0.10);color:#FB7185">💳</div></div><div class="mv" style="color:#FDA4AF">₹ 24,800.00</div><div class="ms">1 cards</div></div>
+      </div>
+
+      <!-- BOTTOM -->
+      <div class="btm">
+        <!-- TXNS -->
+        <div class="gc">
+          <div class="sh"><div><div class="st">Recent Transactions</div><div class="ss">Latest parsed entries</div></div><div class="va">View All →</div></div>
+          <div class="tl">
+            <div class="ti"><div class="txi c">↓</div><div style="flex:1;min-width:0"><div class="txd">INT CR - AUTO SWEEP INTEREST PROCEEDS</div><div class="txm">18/08/2026 · <span class="bk">HDFC Bank</span></div></div><div><div class="txa" style="color:#34D399">+₹ 4,620.50</div><div class="txb">bal ₹ 1,84,520.50</div></div></div>
+            <div class="ti"><div class="txi d">↑</div><div style="flex:1;min-width:0"><div class="txd">SIP MF - NIPPON INDIA LARGE CAP</div><div class="txm">15/08/2026 · <span class="bk">HDFC Bank</span></div></div><div><div class="txa" style="color:#FB7185">−₹ 25,000.00</div><div class="txb">bal ₹ 1,79,900.00</div></div></div>
+            <div class="ti"><div class="txi d">↑</div><div style="flex:1;min-width:0"><div class="txd">NEFT DR - GREENWOOD HIGH SCHOOL FEES</div><div class="txm">12/08/2026 · <span class="bk">ICICI Bank</span></div></div><div><div class="txa" style="color:#FB7185">−₹ 32,660.00</div><div class="txb">bal ₹ 92,340.00</div></div></div>
+            <div class="ti"><div class="txi d">↑</div><div style="flex:1;min-width:0"><div class="txd">UPI / BESCOM ELECTRICITY BILL</div><div class="txm">10/08/2026 · <span class="bk">HDFC Bank</span></div></div><div><div class="txa" style="color:#FB7185">−₹ 4,180.00</div><div class="txb">bal ₹ 2,04,900.00</div></div></div>
+            <div class="ti"><div class="txi d">↑</div><div style="flex:1;min-width:0"><div class="txd">NEFT DR - TATA AIA LIFE INSURANCE</div><div class="txm">05/08/2026 · <span class="bk">HDFC Bank</span></div></div><div><div class="txa" style="color:#FB7185">−₹ 32,500.00</div><div class="txb">bal ₹ 2,09,080.00</div></div></div>
+          </div>
+        </div>
+
+        <!-- ACCOUNTS -->
+        <div class="gc">
+          <div class="sh"><div><div class="st">Linked Accounts</div><div class="ss">3 configured</div></div></div>
+          <div class="al">
+            <div class="ai">
+              <div style="display:flex;align-items:center;gap:12px"><div class="alogo" style="background:#004C8F">HD</div><div><div class="aname">HDFC Bank</div><div class="amask">XXXX-XXXX-8921</div></div></div>
+              <div style="text-align:right"><div class="abal">₹ 1,84,520.50</div><div class="aswp">⚡ Sweep ₹ 3,50,000.00</div></div>
+            </div>
+            <div class="ai">
+              <div style="display:flex;align-items:center;gap:12px"><div class="alogo" style="background:#F37021">IC</div><div><div class="aname">ICICI Bank</div><div class="amask">XXXX-XXXX-4412</div></div></div>
+              <div style="text-align:right"><div class="abal">₹ 92,340.00</div><div class="aswp">⚡ Sweep ₹ 1,50,000.00</div></div>
+            </div>
+            <div class="ai">
+              <div style="display:flex;align-items:center;gap:12px"><div class="alogo" style="background:#0B76BA">SB</div><div><div class="aname">SBI SimplyCLICK Card</div><div class="amask">XXXX-XXXX-5519</div></div></div>
+              <div style="text-align:right"><div class="abal" style="color:#FB7185">−₹ 24,800.00</div><div class="abdg">Credit Card</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

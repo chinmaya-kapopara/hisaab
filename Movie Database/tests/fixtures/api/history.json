@@ -1,0 +1,16 @@
+[
+  {"id": 900001, "watched_at": "2026-08-31T20:00:00.000Z", "action": "checkin", "type": "movie",
+   "movie": {"title": "Inception", "year": 2010,
+             "ids": {"trakt": 14060, "slug": "inception-2010", "imdb": "tt1375666", "tmdb": 27205}}},
+  {"id": 900002, "watched_at": "2026-09-01T01:30:00.000Z", "action": "watch", "type": "episode",
+   "show": {"title": "Breaking Bad", "year": 2008,
+            "ids": {"trakt": 1, "slug": "breaking-bad", "tvdb": 81189, "imdb": "tt0903747", "tmdb": 1396}},
+   "episode": {"season": 1, "number": 1, "title": "Pilot",
+               "ids": {"trakt": 16, "tvdb": 3492321, "imdb": "tt0959621", "tmdb": 62085}}},
+  {"id": 900003, "watched_at": "2026-09-02T18:45:00.000Z", "action": "watch", "type": "movie",
+   "movie": {"title": "Paris, Texas", "year": 1984,
+             "ids": {"trakt": 107, "slug": "paris-texas-1984", "imdb": "tt0087844", "tmdb": 630}}},
+  {"id": 900004, "watched_at": "2026-09-03T22:10:00.000Z", "action": "watch", "type": "movie",
+   "movie": {"title": "Inception", "year": 2010,
+             "ids": {"trakt": 14060, "slug": "inception-2010", "imdb": "tt1375666", "tmdb": 27205}}}
+]

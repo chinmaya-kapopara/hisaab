@@ -1,0 +1,11 @@
+[
+  {"listed_at": "2026-08-01T12:00:00.000Z", "type": "movie", "rank": 1,
+   "movie": {"title": "Top Gun", "year": 1986,
+             "ids": {"trakt": 266, "slug": "top-gun-1986", "imdb": "tt0092099", "tmdb": 744}}},
+  {"listed_at": "2026-08-02T12:00:00.000Z", "type": "show", "rank": 2,
+   "show": {"title": "Better Call Saul", "year": 2015,
+            "ids": {"trakt": 60059, "slug": "better-call-saul", "imdb": "tt3032476", "tmdb": 60059}}},
+  {"listed_at": "2026-08-03T12:00:00.000Z", "type": "movie", "rank": 3,
+   "movie": {"title": "Gremlins", "year": 1984,
+             "ids": {"trakt": 2454, "slug": "gremlins-1984", "imdb": "tt0087363", "tmdb": 906}}}
+]

@@ -1,0 +1,28 @@
+{
+  "username": "sampleuser",
+  "stats": {"movies": {"plays": 4}},
+  "settings": {"timezone": "UTC"},
+  "history": [
+    {"id": 800001, "watched_at": "2026-08-31T20:00:00.000Z", "action": "watch", "type": "movie",
+     "movie": {"title": "Inception", "year": 2010,
+               "ids": {"trakt": 14060, "slug": "inception-2010", "imdb": "tt1375666", "tmdb": 27205}}}
+  ],
+  "ratings": [
+    {"rated_at": "2026-09-02T19:00:00.000Z", "rating": 10, "type": "movie",
+     "movie": {"title": "Inception", "year": 2010,
+               "ids": {"trakt": 14060, "slug": "inception-2010", "imdb": "tt1375666", "tmdb": 27205}}}
+  ],
+  "watchlist": [
+    {"listed_at": "2026-08-01T12:00:00.000Z", "type": "movie", "rank": 1,
+     "movie": {"title": "Top Gun", "year": 1986,
+               "ids": {"trakt": 266, "slug": "top-gun-1986", "imdb": "tt0092099", "tmdb": 744}}}
+  ],
+  "lists": [
+    {"name": "Favourites", "ids": {"trakt": 55, "slug": "favourites"},
+     "items": [
+       {"rank": 1, "listed_at": "2026-07-01T00:00:00.000Z", "type": "movie",
+        "movie": {"title": "Rain Man", "year": 1988,
+                  "ids": {"trakt": 304, "slug": "rain-man-1988", "imdb": "tt0095953", "tmdb": 380}}}
+     ]}
+  ]
+}

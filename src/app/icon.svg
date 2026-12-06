@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Hisaab">
+  <defs>
+    <linearGradient id="tile" x1="6" y1="3" x2="58" y2="61" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5484f8" />
+      <stop offset="0.52" stop-color="#4a5fd9" />
+      <stop offset="1" stop-color="#6452c9" />
+    </linearGradient>
+    <clipPath id="tileClip">
+      <rect width="64" height="64" rx="15" />
+    </clipPath>
+  </defs>
+
+  <rect width="64" height="64" rx="15" fill="url(#tile)" />
+
+  <g clip-path="url(#tileClip)">
+    <circle cx="13" cy="6" r="27" fill="#ffffff" opacity="0.11" />
+    <circle cx="56" cy="60" r="24" fill="#0b1120" opacity="0.14" />
+  </g>
+
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14.25" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5" />
+
+  <path d="M22 18V46M42 18V46M22 32H42" stroke="#ffffff" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round" />
+
+  <circle cx="50.5" cy="14" r="3.6" fill="#34d399" />
+  <circle cx="50.5" cy="14" r="3.6" fill="none" stroke="#0b1120" stroke-opacity="0.18" stroke-width="1" />
+</svg>

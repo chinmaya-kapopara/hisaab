@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.freebuff.preview</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>/Users/chinmayakapopara/Documents/Bank Transactions Tracker/.freebuff/start-preview.sh</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>StandardOutPath</key>
+    <string>/Users/chinmayakapopara/Documents/Bank Transactions Tracker/.freebuff/preview-0fb6242d-b471-4562-a12a-63ed708f95c2.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/chinmayakapopara/Documents/Bank Transactions Tracker/.freebuff/preview-0fb6242d-b471-4562-a12a-63ed708f95c2.log</string>
+    <key>WorkingDirectory</key>
+    <string>/Users/chinmayakapopara/Documents/Bank Transactions Tracker</string>
+</dict>
+</plist>

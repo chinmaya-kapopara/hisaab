@@ -1,0 +1,11 @@
+[
+  {"rated_at": "2026-09-02T19:00:00.000Z", "rating": 10, "type": "movie",
+   "movie": {"title": "Inception", "year": 2010,
+             "ids": {"trakt": 14060, "slug": "inception-2010", "imdb": "tt1375666", "tmdb": 27205}}},
+  {"rated_at": "2026-09-03T10:00:00.000Z", "rating": 9, "type": "movie",
+   "movie": {"title": "Gremlins", "year": 1984,
+             "ids": {"trakt": 2454, "slug": "gremlins-1984", "imdb": "tt0087363", "tmdb": 906}}},
+  {"rated_at": "2026-09-04T10:00:00.000Z", "rating": 8, "type": "show",
+   "show": {"title": "Severance", "year": 2022,
+            "ids": {"trakt": 12131, "slug": "severance", "imdb": "tt11280740", "tmdb": 95396}}}
+]

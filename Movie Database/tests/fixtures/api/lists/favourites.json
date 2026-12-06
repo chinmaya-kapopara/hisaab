@@ -1,0 +1,8 @@
+[
+  {"rank": 1, "listed_at": "2026-07-01T00:00:00.000Z", "type": "movie",
+   "movie": {"title": "Paris, Texas", "year": 1984,
+             "ids": {"trakt": 107, "slug": "paris-texas-1984", "imdb": "tt0087844", "tmdb": 630}}},
+  {"rank": 2, "listed_at": "2026-07-01T00:00:00.000Z", "type": "movie",
+   "movie": {"title": "Rain Man", "year": 1988,
+             "ids": {"trakt": 304, "slug": "rain-man-1988", "imdb": "tt0095953", "tmdb": 380}}}
+]
